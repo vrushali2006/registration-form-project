@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>User Registration</h2>
+
+        <form id="registerForm">
+
+            <label>Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Password</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <br>
+
+        <a href="data.html">View Registered Users</a>
+
+    </div>
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let user = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    // Local Storage
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    users.push(user);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // AJAX POST
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "https://jsonplaceholder.typicode.com/posts", true);
+
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onload = function() {
+        alert("Registration Successful");
+    };
+
+    xhr.send(JSON.stringify(user));
+
+    document.getElementById("registerForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
